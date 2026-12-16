@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-label="Shoppers visiting neighbourhood shops">
+<rect width="520" height="400" rx="28" fill="#e2efe8"/>
+<circle cx="410" cy="78" r="44" fill="#fdeedf"/><circle cx="410" cy="78" r="26" fill="#f57c1f" opacity=".9"/>
+<g fill="#fff" opacity=".9"><ellipse cx="110" cy="70" rx="42" ry="13"/><ellipse cx="136" cy="60" rx="26" ry="12"/><ellipse cx="300" cy="46" rx="34" ry="10"/></g>
+<rect y="318" width="520" height="82" fill="#cfd9d3"/><rect y="318" width="520" height="8" fill="#b7c4bc"/>
+<g stroke="#fff" stroke-width="5" stroke-dasharray="26 18"><path d="M0 362h520"/></g>
+<!-- shop 1 -->
+<rect x="28" y="150" width="140" height="168" fill="#fff"/><rect x="28" y="150" width="140" height="168" fill="none" stroke="#c9d6ce" stroke-width="2"/>
+<path d="M18 150h160l-12 46H30z" fill="#14513b"/><g fill="#f57c1f"><path d="M30 196l14-46h22l-6 46z"/><path d="M78 196l8-46h22l2 46z"/><path d="M130 196l-2-46h22l16 46z"/></g>
+<rect x="44" y="214" width="62" height="60" rx="5" fill="#cfe5d9"/><rect x="116" y="214" width="38" height="104" rx="4" fill="#14513b"/><circle cx="146" cy="268" r="3" fill="#fff"/>
+<g><rect x="50" y="256" width="20" height="18" rx="3" fill="#f57c1f"/><rect x="74" y="248" width="20" height="26" rx="3" fill="#e8c46a"/></g>
+<!-- shop 2 -->
+<rect x="190" y="110" width="150" height="208" fill="#fff"/><rect x="190" y="110" width="150" height="208" fill="none" stroke="#c9d6ce" stroke-width="2"/>
+<rect x="190" y="110" width="150" height="34" fill="#f57c1f"/><text x="265" y="133" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="17" fill="#fff">LOCAL SHOP</text>
+<path d="M180 144h170l-12 46H192z" fill="#fff" stroke="#14513b" stroke-width="2"/><g fill="#14513b"><path d="M192 190l14-46h24l-6 46z"/><path d="M246 190l6-46h24l4 46z"/><path d="M300 190l-4-46h22l18 46z"/></g>
+<rect x="206" y="210" width="68" height="64" rx="5" fill="#cfe5d9"/><rect x="288" y="210" width="38" height="108" rx="4" fill="#f57c1f"/><circle cx="318" cy="268" r="3" fill="#fff"/>
+<g><circle cx="224" cy="262" r="12" fill="#d63a2a"/><circle cx="246" cy="266" r="10" fill="#f2c200"/><rect x="258" y="250" width="12" height="24" rx="3" fill="#28517f"/></g>
+<!-- shop 3 -->
+<rect x="362" y="170" width="130" height="148" fill="#fff"/><rect x="362" y="170" width="130" height="148" fill="none" stroke="#c9d6ce" stroke-width="2"/>
+<path d="M352 170h150l-10 40H362z" fill="#f57c1f"/><g fill="#14513b"><path d="M362 210l12-40h20l-4 40z"/><path d="M404 210l4-40h20l4 40z"/><path d="M446 210l-2-40h20l16 40z"/></g>
+<rect x="376" y="226" width="56" height="52" rx="5" fill="#cfe5d9"/><rect x="442" y="226" width="34" height="92" rx="4" fill="#14513b"/>
+<!-- tree -->
+<rect x="506" y="260" width="8" height="58" fill="#8a6a3a"/><circle cx="510" cy="248" r="26" fill="#4f9d6a"/>
+<!-- shopper -->
+<g transform="translate(236 232)"><ellipse cx="22" cy="132" rx="30" ry="6" fill="#000" opacity=".12"/>
+<rect x="8" y="68" width="12" height="60" rx="5" fill="#1c2b25"/><rect x="26" y="68" width="12" height="60" rx="5" fill="#1c2b25"/>
+<path d="M0 30c0-12 10-20 22-20s24 8 24 20v44H0z" fill="#14513b"/><path d="M-2 40l-14 34" stroke="#14513b" stroke-width="11" stroke-linecap="round"/>
+<path d="M46 40l18 22" stroke="#14513b" stroke-width="11" stroke-linecap="round"/>
+<circle cx="23" cy="-6" r="17" fill="#e0a77c"/><path d="M6-8c0-14 10-20 18-20s18 6 17 20c-6-8-24-10-35 0z" fill="#2b1d14"/>
+<g transform="translate(52 52)"><path d="M0 0h42l-6 34H6z" fill="#f57c1f"/><path d="M8 0c0-14 26-14 26 0" fill="none" stroke="#9a4a08" stroke-width="4"/><circle cx="14" cy="-4" r="7" fill="#d63a2a"/><rect x="22" y="-12" width="10" height="14" rx="2" fill="#f2c200"/></g></g>
+<!-- location pin -->
+<g transform="translate(330 28)"><path d="M18 0C8 0 0 8 0 18c0 14 18 30 18 30s18-16 18-30C36 8 28 0 18 0z" fill="#f57c1f"/><circle cx="18" cy="18" r="7" fill="#fff"/></g>
+<text x="260" y="392" text-anchor="middle" font-family="Poppins,Arial" font-size="11" fill="#58655f"></text>
+</svg>

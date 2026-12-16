@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="A shopkeeper at the counter with products and an open sign"><rect width="460" height="380" rx="28" fill="#fdeedf"/>
+<rect x="0" y="300" width="460" height="80" rx="0" fill="#e8c9a0"/><rect x="40" y="60" width="380" height="150" rx="10" fill="#fff"/>
+<g fill="#e2efe8"><rect x="58" y="78" width="100" height="14" rx="3"/><rect x="58" y="128" width="100" height="14" rx="3"/><rect x="58" y="178" width="100" height="14" rx="3"/></g>
+<g><rect x="66" y="52" width="22" height="26" rx="3" fill="#28517f"/><rect x="94" y="58" width="22" height="20" rx="3" fill="#e8c46a"/><rect x="122" y="54" width="22" height="24" rx="3" fill="#d63a2a"/>
+<rect x="66" y="102" width="22" height="26" rx="3" fill="#2e7d6b"/><rect x="94" y="108" width="22" height="20" rx="3" fill="#f57c1f"/><rect x="122" y="104" width="22" height="24" rx="3" fill="#9bd1a8"/>
+<rect x="66" y="152" width="22" height="26" rx="3" fill="#7a3b72"/><rect x="94" y="158" width="22" height="20" rx="3" fill="#f2c200"/><rect x="122" y="154" width="22" height="24" rx="3" fill="#1976d2"/></g>
+<rect x="290" y="78" width="110" height="64" rx="8" fill="#14513b"/><text x="345" y="118" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="26" fill="#fff">OPEN</text>
+<path d="M345 60v18" stroke="#14513b" stroke-width="3"/>
+<rect x="30" y="236" width="400" height="96" rx="10" fill="#14513b"/><rect x="30" y="228" width="400" height="16" rx="6" fill="#0d3527"/>
+<g transform="translate(200 98)"><path d="M0 60c0-24 20-38 40-38s40 14 40 38v100H0z" fill="#f57c1f"/><circle cx="40" cy="0" r="24" fill="#e0a77c"/><path d="M14-4c-2-22 14-30 26-30s26 8 24 30c-8-12-34-14-50 0z" fill="#2b1d14"/><path d="M28 12q12 8 24 0" fill="none" stroke="#7a3d1a" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(300 206)"><rect width="104" height="40" rx="6" fill="#fff"/><path d="M12 30l18-14 16 8 22-18 22 10" fill="none" stroke="#f57c1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="60" y="256" width="60" height="44" rx="4" fill="#c98a2b"/><path d="M60 270h60" stroke="#a8641f" stroke-width="3"/><circle cx="410" cy="300" r="0" fill="none"/></svg>

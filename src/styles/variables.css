@@ -1,0 +1,19 @@
+:root {
+  --green-900: #0d3527;
+  --green-700: #14513b;
+  --green-100: #e2efe8;
+  --orange: #f57c1f;
+  --orange-100: #fdeedf;
+  --orange-text: #9a4a08;
+  --red: #a3291d;
+  --red-100: #fbe6e3;
+  --white: #ffffff;
+  --bg: #f5f7f5;
+  --text: #1c2b25;
+  --muted: #58655f;
+  --border: #dfe5e1;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 26px rgba(13, 53, 39, 0.12);
+}
