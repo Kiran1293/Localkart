@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { LocateFixed, Search } from 'lucide-react'
 import ImageUpload from './ImageUpload.jsx'
 import { Field } from '../../components/common/UI.jsx'
 import { useMarket } from '../../context/MarketContext.jsx'
@@ -17,7 +17,10 @@ export default function ShopForm({ shop, onSaved }) {
   const { user } = useAuth()
   const toast = useToast()
   const [locationError, setLocationError] = useState('')
-  const [image, setImage] = useState(shop?.image_url || '')
+  const [searching, setSearching] = useState(false)
+  const imageState = useState(shop?.image_url || '')
+  const image = imageState.at(0)
+  const setImage = imageState.at(1)
   const hours = parseHours(shop?.opening_hours)
   const form = useForm(
     {
@@ -41,6 +44,39 @@ export default function ShopForm({ shop, onSaved }) {
       },
       () => setLocationError('Location was not shared. Enter the coordinates instead.'),
     )
+  }
+
+  const geocodeAddress = async () => {
+    const query = form.values.address.trim()
+    if (!query) {
+      setLocationError('Type your shop address first, then click Find coordinates.')
+      return
+    }
+    setSearching(true)
+    setLocationError('')
+    try {
+      const endpoint = new URL('https://' + 'nominatim.openstreetmap.org/search')
+      endpoint.searchParams.set('format', 'json')
+      endpoint.searchParams.set('limit', '1')
+      endpoint.searchParams.set('q', query)
+
+      const res = await fetch(endpoint.toString())
+      const data = await res.json()
+      const first = data.at(0)
+      if (!first) {
+        setLocationError('Could not find that address. Try adding your area or city name (e.g., Shastri Nagar, Meerut).')
+      } else {
+        form.setValues((v) => ({
+          ...v,
+          latitude: Number(first.lat).toFixed(6),
+          longitude: Number(first.lon).toFixed(6),
+        }))
+        toast('Coordinates found from address.')
+      }
+    } catch {
+      setLocationError('Unable to reach geocoding service. Check your internet connection.')
+    }
+    setSearching(false)
   }
 
   const save = async (v) => {
@@ -71,7 +107,12 @@ export default function ShopForm({ shop, onSaved }) {
         <Field label="Closes at" type="time" {...form.bind('close')} />
       </div>
       <div className="actions">
-        <button type="button" className="btn btn-outline" onClick={useDevice}><LocateFixed size={17} /> Use my device location</button>
+        <button type="button" className="btn btn-outline" onClick={geocodeAddress} disabled={searching}>
+          <Search size={17} /> {searching ? 'Finding coordinates…' : 'Find coordinates from address'}
+        </button>
+        <button type="button" className="btn btn-outline" onClick={useDevice}>
+          <LocateFixed size={17} /> Use my device location
+        </button>
         <button className="btn btn-primary">{shop ? 'Save changes' : 'Add shop'}</button>
       </div>
       {locationError && <p className="field-error" role="alert">{locationError}</p>}
