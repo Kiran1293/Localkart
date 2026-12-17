@@ -18,7 +18,9 @@ export default function ShopForm({ shop, onSaved }) {
   const toast = useToast()
   const [locationError, setLocationError] = useState('')
   const [searching, setSearching] = useState(false)
-  const = useState(shop?.image_url || '')
+  const imageState = useState(shop?.image_url || '')
+  const image = imageState.at(0)
+  const setImage = imageState.at(1)
   const hours = parseHours(shop?.opening_hours)
   const form = useForm(
     {
@@ -53,20 +55,21 @@ export default function ShopForm({ shop, onSaved }) {
     setSearching(true)
     setLocationError('')
     try {
-      const endpoint = new URL('https://openstreetmap.org')
+      const endpoint = new URL('https://' + 'nominatim.openstreetmap.org/search')
       endpoint.searchParams.set('format', 'json')
       endpoint.searchParams.set('limit', '1')
       endpoint.searchParams.set('q', query)
 
       const res = await fetch(endpoint.toString())
       const data = await res.json()
-      if (!data.length) {
+      const first = data.at(0)
+      if (!first) {
         setLocationError('Could not find that address. Try adding your area or city name (e.g., Shastri Nagar, Meerut).')
       } else {
         form.setValues((v) => ({
           ...v,
-          latitude: Number(data[0].lat).toFixed(6),
-          longitude: Number(data[0].lon).toFixed(6),
+          latitude: Number(first.lat).toFixed(6),
+          longitude: Number(first.lon).toFixed(6),
         }))
         toast('Coordinates found from address.')
       }
