@@ -1,33 +1,83 @@
-// Schematic placeholder, NOT a real map. Pins are placed by distance and direction from the user.
+import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import L from 'leaflet'
 
 export default function RadiusMap({ shops, area, radius }) {
   const navigate = useNavigate()
-  const scale = 150 / radius // SVG units per km
-  const points = shops.map((s) => ({
-    ...s,
-    x: 200 + (s.longitude - area.longitude) * 111.32 * Math.cos((area.latitude * Math.PI) / 180) * scale,
-    y: 180 - (s.latitude - area.latitude) * 110.57 * scale,
-  }))
+  const mapContainerRef = useRef(null)
+  const mapInstanceRef = useRef(null)
+  const layerGroupRef = useRef(null)
+
+  useEffect(() => {
+    if (!mapContainerRef.current || mapInstanceRef.current) return
+
+    const map = L.map(mapContainerRef.current).setView(L.latLng(area.latitude, area.longitude), 13)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map)
+
+    layerGroupRef.current = L.layerGroup().addTo(map)
+    mapInstanceRef.current = map
+
+    return () => {
+      map.remove()
+      mapInstanceRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    const layerGroup = layerGroupRef.current
+    if (!map || !layerGroup) return
+
+    layerGroup.clearLayers()
+    map.setView(L.latLng(area.latitude, area.longitude), radius <= 2 ? 14 : 13)
+
+    // Radius circle in meters
+    L.circle(L.latLng(area.latitude, area.longitude), {
+      radius: radius * 1000,
+      color: '#1b5e20',
+      fillColor: '#2e7d32',
+      fillOpacity: 0.1,
+      weight: 2,
+    }).addTo(layerGroup)
+
+    // User location marker
+    const youIcon = L.divIcon({
+      className: 'custom-you-pin',
+      html: `<div style="background:#1565c0;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);">You</div>`,
+      iconSize: L.point(28, 28),
+      iconAnchor: L.point(14, 14),
+    })
+    L.marker(L.latLng(area.latitude, area.longitude), { icon: youIcon })
+      .bindPopup(`<strong>Your Location</strong><br/>${area.label}`)
+      .addTo(layerGroup)
+
+    // Shop markers
+    shops.forEach((shop, index) => {
+      const shopIcon = L.divIcon({
+        className: 'custom-shop-pin',
+        html: `<div style="background:#1b5e20;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:pointer;">${index + 1}</div>`,
+        iconSize: L.point(28, 28),
+        iconAnchor: L.point(14, 14),
+      })
+
+      const marker = L.marker(L.latLng(shop.latitude, shop.longitude), { icon: shopIcon }).addTo(layerGroup)
+      marker.bindTooltip(`${shop.shop_name} (${shop.distance.toFixed(1)} km)`)
+      marker.on('click', () => navigate(`/shops/${shop.shop_id}`))
+    })
+  }, [shops, area, radius, navigate])
+
   return (
     <figure className="radius-map">
-      <svg viewBox="0 0 400 360" role="group" aria-label={`Schematic of ${shops.length} shops within ${radius} km`}>
-        <circle cx="200" cy="180" r="150" className="ring-outer" />
-        <circle cx="200" cy="180" r="100" className="ring" />
-        <circle cx="200" cy="180" r="50" className="ring" />
-        <text x="200" y="22" textAnchor="middle" className="map-label radius-label">{radius} km</text>
-        {points.map((p, i) => (
-          <g key={p.shop_id} className="pin" tabIndex="0" role="link" aria-label={`${p.shop_name}, ${p.distance.toFixed(1)} km`}
-            onClick={() => navigate(`/shops/${p.shop_id}`)} onKeyDown={(e) => e.key === 'Enter' && navigate(`/shops/${p.shop_id}`)}>
-            <title>{p.shop_name}</title>
-            <circle cx={p.x} cy={p.y} r="13" />
-            <text x={p.x} y={p.y + 4} textAnchor="middle">{i + 1}</text>
-          </g>
-        ))}
-        <circle cx="200" cy="180" r="8" className="you" />
-        <text x="200" y="202" textAnchor="middle" className="map-label">You</text>
-      </svg>
-      <figcaption>Map placeholder (schematic, north at top). Select a numbered pin to open the shop.</figcaption>
+      <div
+        ref={mapContainerRef}
+        style={{ width: '100%', height: '360px', borderRadius: '12px', zIndex: 1 }}
+        aria-label={`Interactive map of ${shops.length} shops within ${radius} km`}
+      />
+      <figcaption>
+        Showing {shops.length} shop{shops.length === 1 ? '' : 's'} within {radius} km. Click any numbered pin to view the shop.
+      </figcaption>
     </figure>
   )
 }
