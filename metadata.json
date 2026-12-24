@@ -1,0 +1,6 @@
+{
+  "name": "LocalKart – Hyperlocal Shopping Marketplace",
+  "description": "Compare prices, check live stock, and discover trusted neighborhood shops within 5 km. Complete frontend marketplace with Customer, Shopkeeper, and Admin dashboards.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
